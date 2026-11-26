@@ -69,46 +69,39 @@ dropped, so the output always has one row per FASTA entry.
 
 ## Benchmark results
 
-`sample-amp-pred` was run, as-is, against an external-benchmark cohort of 968 peptides (126
-active, 13.0% prevalence) — the same 40%-CD-HIT-partitioned holdout sAMPle's own manuscript
-compares against Macrel, AMPlify, AMPidentifier and amPEPpy. The dataset, predictions, metrics,
-and the plots below all live in [`benchmarks/`](benchmarks/) as repository artifacts, not just
-numbers in this table — see [`benchmarks/README.md`](benchmarks/README.md) for exactly how each
-file was produced and how to reproduce it with only this package installed.
+`sample-amp-pred`, Macrel, AMPlify, AMPidentifier and amPEPpy were **all five run** — each
+locally and offline, each in its own environment — against the same external-benchmark cohort of
+968 peptides (126 active, 13.0% prevalence): the 40%-CD-HIT-partitioned holdout sAMPle's own
+manuscript uses for this comparison. Every tool's classification for every sequence is a
+repository artifact, not a number taken from a paper — see
+[`benchmarks/README.md`](benchmarks/README.md) for exactly how each file was produced and how to
+reproduce the `sample-amp-pred` column with only this package installed (the other four need the
+full sAMPle repository and their own conda environments).
 
-| Metric | Value |
-|---|---|
-| ROC-AUC | 0.932 |
-| PR-AUC | 0.695 |
-| Accuracy | 0.903 |
-| Precision | 0.629 |
-| Recall | 0.619 |
-| Specificity | 0.945 |
-| F1 | 0.624 |
-| MCC | 0.568 |
+| Tool | n | ROC-AUC | PR-AUC | Accuracy | Precision | Recall | Specificity | F1 | MCC |
+|---|---|---|---|---|---|---|---|---|---|
+| **sample-amp-pred** | 967 | **0.932** | **0.695** | **0.903** | **0.629** | 0.619 | **0.945** | **0.624** | **0.568** |
+| Macrel | 967 | 0.887 | 0.585 | 0.821 | 0.406 | 0.802 | 0.824 | 0.539 | 0.482 |
+| AMPlify | 967 | 0.907 | 0.607 | 0.665 | 0.275 | **0.960** | 0.621 | 0.428 | 0.393 |
+| AMPidentifier | 967 | 0.881 | 0.549 | 0.615 | 0.246 | 0.944 | 0.566 | 0.390 | 0.344 |
+| amPEPpy | 968 | 0.836 | 0.483 | 0.602 | 0.237 | 0.929 | 0.553 | 0.378 | 0.324 |
+
+Every reference tool trades precision for recall more aggressively than `sample-amp-pred` does
+at the shared 0.5 threshold — AMPlify's 0.960 recall against `sample-amp-pred`'s 0.619 costs it
+roughly a third of its accuracy and specificity. The full per-sequence classification table is
+`benchmarks/all_tools_predictions.csv`; the complete metrics (plus confusion matrices) are in
+`benchmarks/all_tools_results.md`.
 
 <p>
-  <img src="benchmarks/plots/roc_curve.png" width="32%" alt="ROC curve">
-  <img src="benchmarks/plots/pr_curve.png" width="32%" alt="Precision-Recall curve">
-  <img src="benchmarks/plots/tool_comparison.png" width="32%" alt="Comparison against reference tools">
+  <img src="benchmarks/plots/roc_curve.png" width="32%" alt="ROC curves, all five tools">
+  <img src="benchmarks/plots/pr_curve.png" width="32%" alt="Precision-Recall curves, all five tools">
+  <img src="benchmarks/plots/tool_comparison.png" width="32%" alt="ROC-AUC/PR-AUC, all five tools">
 </p>
 
-The third plot places this alongside sAMPle's own published comparison against four external AMP
-predictors on the same cohort (context only — this package has no per-sequence scores for those
-tools, so it cannot re-run that half; see `benchmarks/results.md`):
-
-| Tool | ROC-AUC | PR-AUC |
-|---|---|---|
-| **sample-amp-pred (measured here)** | **0.932** | **0.695** |
-| Macrel | 0.887 | 0.585 |
-| AMPlify | 0.907 | 0.607 |
-| AMPidentifier | 0.881 | 0.549 |
-| amPEPpy | 0.836 | 0.483 |
-
-These numbers match sAMPle's own published ones for this model on this cohort to 4 decimal
-places on every threshold-dependent metric (accuracy/precision/recall/F1/MCC), and within ~0.001
-on the threshold-free ones (ROC-AUC/PR-AUC) — see `benchmarks/results.md` for the one documented,
-expected source of that last thousandth.
+These freshly-measured numbers agree with sAMPle's own published ones for this exact model and
+cohort to 3 decimal places on both ROC-AUC and PR-AUC, for all four reference tools
+(`benchmarks/reference_tool_metrics.json` holds the published side) — this repository's own run
+reproduces the manuscript's comparison rather than merely repeating its numbers.
 
 ## Development
 
