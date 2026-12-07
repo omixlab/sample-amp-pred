@@ -37,21 +37,62 @@ pip install .
 pip install sample-amp-pred
 ```
 
-Requires Python ≥ 3.9. Pulls in `numpy`, `scikit-learn`, `xgboost`, `rdkit`, `peptides`, and
-`openpyxl`.
+Requires Python ≥ 3.9. Pulls in `numpy`, `scikit-learn`, `xgboost`, `rdkit`, `peptides`,
+`openpyxl`, `torch`, and `transformers` (for ESM-2 `k`-NN embeddings).
 
 ## Usage
 
+### General antibacterial classification (default)
 ```bash
 sample-amp-pred -i peptides.fasta -o predictions.csv -f csv -t 0.5
 ```
 
+### Organism-specific potency regression (MIC / MBC / IC50, R² ≥ 0.50 verified)
+```bash
+# List all bundled models (general classifier + organism regressors + ESM-2 kNN models)
+sample-amp-pred --list-models
+
+# Predict raw concentration (in exact reported unit) + molar potency (-log10[M]) + Domain of Applicability
+sample-amp-pred -m <model_key> -i peptides.fasta -o potency.csv
+```
+
+### 40% CD-HIT Calibrated ESM-2 *k*-NN Models (Activity Classes, Biological Targets & Potency)
+```bash
+# Activity class kNN prediction (e.g. knn_antibacterial, knn_anticancer, knn_antiviral)
+sample-amp-pred -m knn_antibacterial -i peptides.fasta -o knn_antibacterial.csv
+
+# Biological target kNN prediction (e.g. knn_escherichia_coli, knn_staphylococcus_aureus)
+sample-amp-pred -m knn_escherichia_coli -i peptides.fasta -o knn_ecoli.csv
+
+# Quantitative potency kNN prediction with 90% conformal PI (e.g. knn_escherichia_coli__mic)
+sample-amp-pred -m knn_escherichia_coli__mic -i peptides.fasta -o knn_ecoli_mic.csv
+```
+
+ESM-2 *k*-NN models embed sequences with `facebook/esm2_t6_8M_UR50D` and search the bundled
+55,879-peptide curated sAMPle cosine index (`data/knn/esm2_knn_index.npz`), reporting full
+**Applicability Domain analysis** (`in_domain`, `trust_tier`, `max_similarity`, `mean_similarity`,
+`n_eff_neighbors`, `epistemic_uncertainty`, `supporting_neighbors`, `abstained_reason`, and
+`top_neighbors`), Wilson 95% lower confidence bounds (`lcb95`) for classification, and 90%
+split-conformal prediction intervals (`pi90_*`) for potency regression. Queries below calibrated
+support or similarity thresholds explicitly report `prediction=abstained` and `in_domain=False`.
+
 | Flag | Meaning | Default |
 |---|---|---|
-| `-i`, `--input` | Input FASTA file | required |
-| `-o`, `--output` | Output file path | required |
+| `-i`, `--input` | Input FASTA file | required (unless `--list-models`) |
+| `-o`, `--output` | Output file path | required (unless `--list-models`) |
 | `-f`, `--format` | `csv`, `xlsx`, or `json` | guessed from `-o`'s extension, else `csv` |
-| `-t`, `--threshold` | Probability (0–1) at or above which a peptide is labeled `active` | `0.5` (sAMPle's own trained cutoff) |
+| `-m`, `--model` | `general_antibacterial`, any bundled regression key, or any ESM-2 *k*-NN key/id | `general_antibacterial` |
+| `--list-models` | Print bundled classifier, regression, and ESM-2 *k*-NN models with AD thresholds | off |
+| `-t`, `--threshold` | Probability (0–1) at or above which a peptide is labeled `active` (classifier only) | `0.5` (sAMPle's own trained cutoff) |
+
+Regression models are strictly scoped to a single organism, assay metric, and reported unit
+(never mixing units or metrics; µM preferred), trained with default XGBoost regression under
+40% CD-HIT cluster-aware splitting, and bundled only if they pass the reliability gate
+(`R² ≥ 0.50`, 95% bootstrap CI lower bound ≥ 0.10, y-randomization mean `R² ≤ 0.10`, and
+normality-selected null significance `p < 0.05`). Every regression output reports both the
+predicted **raw concentration** in the model's exact unit and standardized **molar potency**
+(`−log₁₀[M]`), alongside standardized 5-NN **Domain of Applicability** status (`in_domain`,
+`ad_distance`, `ad_threshold`).
 
 Every output row carries the predicted **probability**, not just the active/inactive label — the
 threshold only decides where the label's cut line sits; the probability is the model's actual

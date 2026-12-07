@@ -1,0 +1,1636 @@
+{
+  "generated_at": "2026-12-01T17:28:46",
+  "algorithm": "Distance-weighted ESM-2 cosine kNN (facebook/esm2_t6_8M_UR50D)",
+  "validation_protocol": {
+    "splitting": "5-fold GroupKFold partitioned by 40% CD-HIT sequence identity",
+    "n_indexed_peptides": 55879,
+    "n_annotated_activity_peptides": 23646,
+    "n_cdhit_40_clusters": 12301,
+    "bootstrap_resamples": 400,
+    "y_randomization_permutations": 20,
+    "conformal_nominal_coverage": 0.9
+  },
+  "config": {
+    "k": 15,
+    "tau": 0.05,
+    "min_sim": 0.7,
+    "weighting": "exponential_cosine_distance"
+  },
+  "activity_class_gates": {
+    "antibacterial": {
+      "min_prob": 0.65,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.953,
+      "validated_n_selected": 9129,
+      "disabled": false
+    },
+    "antifungal": {
+      "min_prob": 0.85,
+      "min_lcb95": 0.55,
+      "min_mean_sim": 0.94,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.7333,
+      "validated_n_selected": 45,
+      "disabled": true
+    },
+    "anticancer": {
+      "min_prob": 0.8,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.94,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.8521,
+      "validated_n_selected": 142,
+      "disabled": false
+    },
+    "antiviral": {
+      "min_prob": 0.65,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.9611,
+      "validated_n_selected": 180,
+      "disabled": false
+    },
+    "antiparasitic": {
+      "min_prob": 0.85,
+      "min_lcb95": 0.65,
+      "min_mean_sim": 0.9,
+      "min_support_neff": 3.0,
+      "validated_precision": 0.0,
+      "validated_n_selected": 0,
+      "disabled": true
+    }
+  },
+  "target_gates": {
+    "Escherichia coli": {
+      "min_prob": 0.75,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.8543,
+      "validated_n_selected": 2238,
+      "disabled": false
+    },
+    "Staphylococcus aureus": {
+      "min_prob": 0.75,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.8599,
+      "validated_n_selected": 1370,
+      "disabled": false
+    },
+    "Pseudomonas aeruginosa": {
+      "min_prob": 0.75,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.8463,
+      "validated_n_selected": 820,
+      "disabled": false
+    },
+    "Candida albicans": {
+      "min_prob": 0.65,
+      "min_lcb95": 0.55,
+      "min_mean_sim": 0.94,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.7105,
+      "validated_n_selected": 38,
+      "disabled": true
+    },
+    "Bacillus subtilis": {
+      "min_prob": 0.65,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.873,
+      "validated_n_selected": 244,
+      "disabled": false
+    },
+    "Klebsiella pneumoniae": {
+      "min_prob": 0.75,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.8276,
+      "validated_n_selected": 58,
+      "disabled": false
+    },
+    "Staphylococcus epidermidis": {
+      "min_prob": 0.65,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.8571,
+      "validated_n_selected": 77,
+      "disabled": false
+    },
+    "Acinetobacter baumannii": {
+      "min_prob": 0.65,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.8488,
+      "validated_n_selected": 86,
+      "disabled": false
+    },
+    "Enterococcus faecalis": {
+      "min_prob": 0.65,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.7619,
+      "validated_n_selected": 21,
+      "disabled": true
+    },
+    "Salmonella enterica": {
+      "min_prob": 0.65,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.8763,
+      "validated_n_selected": 97,
+      "disabled": false
+    },
+    "Micrococcus luteus": {
+      "min_prob": 0.65,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.8857,
+      "validated_n_selected": 35,
+      "disabled": false
+    },
+    "Salmonella typhimurium": {
+      "min_prob": 0.65,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.875,
+      "validated_n_selected": 8,
+      "disabled": true
+    },
+    "Listeria monocytogenes": {
+      "min_prob": 0.75,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.7917,
+      "validated_n_selected": 24,
+      "disabled": true
+    },
+    "Enterococcus faecium": {
+      "min_prob": 0.85,
+      "min_lcb95": 0.65,
+      "min_mean_sim": 0.9,
+      "min_support_neff": 3.0,
+      "validated_precision": 0.0,
+      "validated_n_selected": 0,
+      "disabled": true
+    },
+    "Bacillus cereus": {
+      "min_prob": 0.85,
+      "min_lcb95": 0.45,
+      "min_mean_sim": 0.8,
+      "min_support_neff": 2.0,
+      "validated_precision": 0.7879,
+      "validated_n_selected": 33,
+      "disabled": true
+    }
+  },
+  "potency_gates": {
+    "Escherichia coli::MIC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.0293,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.4022,
+      "validated_r2": 0.413,
+      "validated_spearman": 0.6179,
+      "validated_pi90_coverage": 0.9086,
+      "disabled": false
+    },
+    "Staphylococcus aureus::MIC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.0385,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.4249,
+      "validated_r2": 0.3569,
+      "validated_spearman": 0.5733,
+      "validated_pi90_coverage": 0.9057,
+      "disabled": false
+    },
+    "Pseudomonas aeruginosa::MIC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.0344,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.3701,
+      "validated_r2": 0.4095,
+      "validated_spearman": 0.6338,
+      "validated_pi90_coverage": 0.9214,
+      "disabled": false
+    },
+    "Candida albicans::MIC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.6589,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.3788,
+      "validated_r2": 0.4099,
+      "validated_spearman": 0.6175,
+      "validated_pi90_coverage": 0.9329,
+      "disabled": false
+    },
+    "Bacillus subtilis::MIC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.4936,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.3475,
+      "validated_r2": 0.5476,
+      "validated_spearman": 0.6979,
+      "validated_pi90_coverage": 0.9411,
+      "disabled": false
+    },
+    "Klebsiella pneumoniae::MIC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.3268,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.337,
+      "validated_r2": 0.576,
+      "validated_spearman": 0.7302,
+      "validated_pi90_coverage": 0.9364,
+      "disabled": false
+    },
+    "Staphylococcus epidermidis::MIC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.4502,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.3412,
+      "validated_r2": 0.4718,
+      "validated_spearman": 0.6478,
+      "validated_pi90_coverage": 0.9307,
+      "disabled": false
+    },
+    "Acinetobacter baumannii::MIC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.3761,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.35,
+      "validated_r2": 0.5852,
+      "validated_spearman": 0.7407,
+      "validated_pi90_coverage": 0.9456,
+      "disabled": false
+    },
+    "Enterococcus faecalis::MIC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.5419,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.3538,
+      "validated_r2": 0.5213,
+      "validated_spearman": 0.7184,
+      "validated_pi90_coverage": 0.9447,
+      "disabled": false
+    },
+    "Salmonella enterica::MIC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.3851,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.3311,
+      "validated_r2": 0.7082,
+      "validated_spearman": 0.8038,
+      "validated_pi90_coverage": 0.9502,
+      "disabled": false
+    },
+    "Staphylococcus aureus::MBC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.8398,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.3821,
+      "validated_r2": 0.3395,
+      "validated_spearman": 0.6162,
+      "validated_pi90_coverage": 0.9374,
+      "disabled": false
+    },
+    "Escherichia coli::MBC": {
+      "min_mean_sim": 0.9,
+      "min_neff": 3.0,
+      "max_sigma": 0.65,
+      "conformal_q90": 2.5783,
+      "sigma_floor": 0.15,
+      "validated_mae": 0.3518,
+      "validated_r2": 0.3902,
+      "validated_spearman": 0.5822,
+      "validated_pi90_coverage": 0.9523,
+      "disabled": false
+    }
+  },
+  "published_count": 24,
+  "models": [
+    {
+      "model_key": "knn_antibacterial",
+      "model_id": "knn/activity_class/antibacterial/classification/esm2_knn",
+      "knn_kind": "activity_class",
+      "knn_endpoint": "antibacterial",
+      "target": "antibacterial",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "antibacterial \u2014 ESM-2 kNN",
+      "n_samples": 23646,
+      "n_positives": 18526,
+      "holdout": {
+        "roc_auc": 0.8193,
+        "pr_auc": 0.9382,
+        "brier_score": 0.1961,
+        "ece": 0.2227,
+        "high_trust_precision": 0.953,
+        "high_trust_coverage": 0.3861
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.8135,
+          0.8264
+        ],
+        "pr_auc": [
+          0.9351,
+          0.9413
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 9129,
+        "coverage": 0.3861,
+        "precision": 0.953,
+        "precision_ci95": [
+          0.9483,
+          0.9574
+        ],
+        "recall_of_positives": 0.4696,
+        "delta_precision_vs_ungated": 0.0298
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.65,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.8,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.953,
+        "validated_n_selected": 9129,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_anticancer",
+      "model_id": "knn/activity_class/anticancer/classification/esm2_knn",
+      "knn_kind": "activity_class",
+      "knn_endpoint": "anticancer",
+      "target": "anticancer",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "anticancer \u2014 ESM-2 kNN",
+      "n_samples": 23646,
+      "n_positives": 3717,
+      "holdout": {
+        "roc_auc": 0.7368,
+        "pr_auc": 0.4254,
+        "brier_score": 0.1159,
+        "ece": 0.0498,
+        "high_trust_precision": 0.8521,
+        "high_trust_coverage": 0.006
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.7278,
+          0.7475
+        ],
+        "pr_auc": [
+          0.4082,
+          0.4415
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 142,
+        "coverage": 0.006,
+        "precision": 0.8521,
+        "precision_ci95": [
+          0.7956,
+          0.9085
+        ],
+        "recall_of_positives": 0.0326,
+        "delta_precision_vs_ungated": 0.1532
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.8,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.94,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.8521,
+        "validated_n_selected": 142,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_antiviral",
+      "model_id": "knn/activity_class/antiviral/classification/esm2_knn",
+      "knn_kind": "activity_class",
+      "knn_endpoint": "antiviral",
+      "target": "antiviral",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "antiviral \u2014 ESM-2 kNN",
+      "n_samples": 23646,
+      "n_positives": 1979,
+      "holdout": {
+        "roc_auc": 0.8176,
+        "pr_auc": 0.536,
+        "brier_score": 0.0561,
+        "ece": 0.0343,
+        "high_trust_precision": 0.9611,
+        "high_trust_coverage": 0.0076
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.8068,
+          0.8284
+        ],
+        "pr_auc": [
+          0.515,
+          0.5583
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 180,
+        "coverage": 0.0076,
+        "precision": 0.9611,
+        "precision_ci95": [
+          0.9333,
+          0.9889
+        ],
+        "recall_of_positives": 0.0874,
+        "delta_precision_vs_ungated": 0.0624
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.65,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.8,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.9611,
+        "validated_n_selected": 180,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_escherichia_coli",
+      "model_id": "knn/target/escherichia_coli/classification/esm2_knn",
+      "knn_kind": "biological_target",
+      "knn_endpoint": "Escherichia coli",
+      "target": "Escherichia coli",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "Escherichia coli \u2014 target activity (ESM-2 kNN)",
+      "n_samples": 23646,
+      "n_positives": 10128,
+      "holdout": {
+        "roc_auc": 0.7947,
+        "pr_auc": 0.7391,
+        "brier_score": 0.195,
+        "ece": 0.1072,
+        "high_trust_precision": 0.8543,
+        "high_trust_coverage": 0.0946
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.7896,
+          0.8008
+        ],
+        "pr_auc": [
+          0.7309,
+          0.749
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 2238,
+        "coverage": 0.0946,
+        "precision": 0.8543,
+        "precision_ci95": [
+          0.84,
+          0.87
+        ],
+        "recall_of_positives": 0.1888,
+        "delta_precision_vs_ungated": 0.0942
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.75,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.8,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.8543,
+        "validated_n_selected": 2238,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_staphylococcus_aureus",
+      "model_id": "knn/target/staphylococcus_aureus/classification/esm2_knn",
+      "knn_kind": "biological_target",
+      "knn_endpoint": "Staphylococcus aureus",
+      "target": "Staphylococcus aureus",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "Staphylococcus aureus \u2014 target activity (ESM-2 kNN)",
+      "n_samples": 23646,
+      "n_positives": 9083,
+      "holdout": {
+        "roc_auc": 0.7968,
+        "pr_auc": 0.7059,
+        "brier_score": 0.1873,
+        "ece": 0.0978,
+        "high_trust_precision": 0.8599,
+        "high_trust_coverage": 0.0579
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.7907,
+          0.8026
+        ],
+        "pr_auc": [
+          0.6959,
+          0.7154
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 1370,
+        "coverage": 0.0579,
+        "precision": 0.8599,
+        "precision_ci95": [
+          0.8423,
+          0.8803
+        ],
+        "recall_of_positives": 0.1297,
+        "delta_precision_vs_ungated": 0.121
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.75,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.8,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.8599,
+        "validated_n_selected": 1370,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_pseudomonas_aeruginosa",
+      "model_id": "knn/target/pseudomonas_aeruginosa/classification/esm2_knn",
+      "knn_kind": "biological_target",
+      "knn_endpoint": "Pseudomonas aeruginosa",
+      "target": "Pseudomonas aeruginosa",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "Pseudomonas aeruginosa \u2014 target activity (ESM-2 kNN)",
+      "n_samples": 23646,
+      "n_positives": 6528,
+      "holdout": {
+        "roc_auc": 0.7989,
+        "pr_auc": 0.6295,
+        "brier_score": 0.1557,
+        "ece": 0.0663,
+        "high_trust_precision": 0.8463,
+        "high_trust_coverage": 0.0347
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.7924,
+          0.8053
+        ],
+        "pr_auc": [
+          0.6189,
+          0.6411
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 820,
+        "coverage": 0.0347,
+        "precision": 0.8463,
+        "precision_ci95": [
+          0.8195,
+          0.8732
+        ],
+        "recall_of_positives": 0.1063,
+        "delta_precision_vs_ungated": 0.1216
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.75,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.8,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.8463,
+        "validated_n_selected": 820,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_bacillus_subtilis",
+      "model_id": "knn/target/bacillus_subtilis/classification/esm2_knn",
+      "knn_kind": "biological_target",
+      "knn_endpoint": "Bacillus subtilis",
+      "target": "Bacillus subtilis",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "Bacillus subtilis \u2014 target activity (ESM-2 kNN)",
+      "n_samples": 23646,
+      "n_positives": 3286,
+      "holdout": {
+        "roc_auc": 0.794,
+        "pr_auc": 0.4757,
+        "brier_score": 0.0966,
+        "ece": 0.0347,
+        "high_trust_precision": 0.873,
+        "high_trust_coverage": 0.0103
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.7845,
+          0.8028
+        ],
+        "pr_auc": [
+          0.4572,
+          0.4949
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 244,
+        "coverage": 0.0103,
+        "precision": 0.873,
+        "precision_ci95": [
+          0.8279,
+          0.9098
+        ],
+        "recall_of_positives": 0.0648,
+        "delta_precision_vs_ungated": 0.1563
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.65,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.8,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.873,
+        "validated_n_selected": 244,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_klebsiella_pneumoniae",
+      "model_id": "knn/target/klebsiella_pneumoniae/classification/esm2_knn",
+      "knn_kind": "biological_target",
+      "knn_endpoint": "Klebsiella pneumoniae",
+      "target": "Klebsiella pneumoniae",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "Klebsiella pneumoniae \u2014 target activity (ESM-2 kNN)",
+      "n_samples": 23646,
+      "n_positives": 2455,
+      "holdout": {
+        "roc_auc": 0.7729,
+        "pr_auc": 0.3694,
+        "brier_score": 0.08,
+        "ece": 0.0301,
+        "high_trust_precision": 0.8276,
+        "high_trust_coverage": 0.0025
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.7629,
+          0.7823
+        ],
+        "pr_auc": [
+          0.3487,
+          0.3887
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 58,
+        "coverage": 0.0025,
+        "precision": 0.8276,
+        "precision_ci95": [
+          0.7241,
+          0.9138
+        ],
+        "recall_of_positives": 0.0196,
+        "delta_precision_vs_ungated": 0.1319
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.75,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.8,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.8276,
+        "validated_n_selected": 58,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_staphylococcus_epidermidis",
+      "model_id": "knn/target/staphylococcus_epidermidis/classification/esm2_knn",
+      "knn_kind": "biological_target",
+      "knn_endpoint": "Staphylococcus epidermidis",
+      "target": "Staphylococcus epidermidis",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "Staphylococcus epidermidis \u2014 target activity (ESM-2 kNN)",
+      "n_samples": 23646,
+      "n_positives": 2359,
+      "holdout": {
+        "roc_auc": 0.8182,
+        "pr_auc": 0.4358,
+        "brier_score": 0.0719,
+        "ece": 0.0261,
+        "high_trust_precision": 0.8571,
+        "high_trust_coverage": 0.0033
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.8081,
+          0.8281
+        ],
+        "pr_auc": [
+          0.4159,
+          0.4549
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 77,
+        "coverage": 0.0033,
+        "precision": 0.8571,
+        "precision_ci95": [
+          0.7789,
+          0.9224
+        ],
+        "recall_of_positives": 0.028,
+        "delta_precision_vs_ungated": 0.1511
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.65,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.8,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.8571,
+        "validated_n_selected": 77,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_acinetobacter_baumannii",
+      "model_id": "knn/target/acinetobacter_baumannii/classification/esm2_knn",
+      "knn_kind": "biological_target",
+      "knn_endpoint": "Acinetobacter baumannii",
+      "target": "Acinetobacter baumannii",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "Acinetobacter baumannii \u2014 target activity (ESM-2 kNN)",
+      "n_samples": 23646,
+      "n_positives": 2226,
+      "holdout": {
+        "roc_auc": 0.8183,
+        "pr_auc": 0.4282,
+        "brier_score": 0.0688,
+        "ece": 0.0257,
+        "high_trust_precision": 0.8488,
+        "high_trust_coverage": 0.0036
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.8086,
+          0.828
+        ],
+        "pr_auc": [
+          0.4079,
+          0.4499
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 86,
+        "coverage": 0.0036,
+        "precision": 0.8488,
+        "precision_ci95": [
+          0.7672,
+          0.9186
+        ],
+        "recall_of_positives": 0.0328,
+        "delta_precision_vs_ungated": 0.0933
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.65,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.8,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.8488,
+        "validated_n_selected": 86,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_salmonella_enterica",
+      "model_id": "knn/target/salmonella_enterica/classification/esm2_knn",
+      "knn_kind": "biological_target",
+      "knn_endpoint": "Salmonella enterica",
+      "target": "Salmonella enterica",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "Salmonella enterica \u2014 target activity (ESM-2 kNN)",
+      "n_samples": 23646,
+      "n_positives": 1858,
+      "holdout": {
+        "roc_auc": 0.7927,
+        "pr_auc": 0.3754,
+        "brier_score": 0.0605,
+        "ece": 0.0248,
+        "high_trust_precision": 0.8763,
+        "high_trust_coverage": 0.0041
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.7819,
+          0.8049
+        ],
+        "pr_auc": [
+          0.3528,
+          0.4006
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 97,
+        "coverage": 0.0041,
+        "precision": 0.8763,
+        "precision_ci95": [
+          0.8142,
+          0.9381
+        ],
+        "recall_of_positives": 0.0457,
+        "delta_precision_vs_ungated": 0.1362
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.65,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.8,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.8763,
+        "validated_n_selected": 97,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_micrococcus_luteus",
+      "model_id": "knn/target/micrococcus_luteus/classification/esm2_knn",
+      "knn_kind": "biological_target",
+      "knn_endpoint": "Micrococcus luteus",
+      "target": "Micrococcus luteus",
+      "metric": "binary",
+      "learning_task": "classification",
+      "label": "Micrococcus luteus \u2014 target activity (ESM-2 kNN)",
+      "n_samples": 23646,
+      "n_positives": 1322,
+      "holdout": {
+        "roc_auc": 0.7927,
+        "pr_auc": 0.3456,
+        "brier_score": 0.0441,
+        "ece": 0.0199,
+        "high_trust_precision": 0.8857,
+        "high_trust_coverage": 0.0015
+      },
+      "holdout_ci95": {
+        "roc_auc": [
+          0.779,
+          0.8047
+        ],
+        "pr_auc": [
+          0.3189,
+          0.3724
+        ]
+      },
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 35,
+        "coverage": 0.0015,
+        "precision": 0.8857,
+        "precision_ci95": [
+          0.7714,
+          0.9714
+        ],
+        "recall_of_positives": 0.0234,
+        "delta_precision_vs_ungated": 0.219
+      },
+      "full_coverage": {},
+      "gate": {
+        "min_prob": 0.65,
+        "min_lcb95": 0.45,
+        "min_mean_sim": 0.8,
+        "min_support_neff": 2.0,
+        "validated_precision": 0.8857,
+        "validated_n_selected": 35,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_escherichia_coli__mic",
+      "model_id": "knn/potency/escherichia_coli/mic/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Escherichia coli::MIC",
+      "target": "Escherichia coli",
+      "metric": "MIC",
+      "learning_task": "regression",
+      "label": "Escherichia coli \u2014 MIC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 9616,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.413,
+        "mae": 0.4022,
+        "rmse": 0.5318,
+        "spearman_rho": 0.6179,
+        "pi90_coverage": 0.9086
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 6697,
+        "coverage": 0.6964,
+        "mae": 0.4022,
+        "rmse": 0.5318,
+        "r2": 0.413,
+        "spearman_rho": 0.6179,
+        "pi90_coverage": 0.9086,
+        "mae_reduction_pct": 12.1
+      },
+      "full_coverage": {
+        "mae": 0.4573,
+        "rmse": 0.6059,
+        "r2": 0.3563,
+        "spearman_rho": 0.5741,
+        "spearman_p": 0.0,
+        "pearson_r": 0.608,
+        "pi90_coverage": 0.8996,
+        "pi90_mean_width": 2.0596,
+        "error_uncertainty_spearman": 0.2525,
+        "error_uncertainty_p": 1.0375781224499533e-139
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.0293,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.4022,
+        "validated_r2": 0.413,
+        "validated_spearman": 0.6179,
+        "validated_pi90_coverage": 0.9086,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_staphylococcus_aureus__mic",
+      "model_id": "knn/potency/staphylococcus_aureus/mic/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Staphylococcus aureus::MIC",
+      "target": "Staphylococcus aureus",
+      "metric": "MIC",
+      "learning_task": "regression",
+      "label": "Staphylococcus aureus \u2014 MIC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 8971,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.3569,
+        "mae": 0.4249,
+        "rmse": 0.5464,
+        "spearman_rho": 0.5733,
+        "pi90_coverage": 0.9057
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 6003,
+        "coverage": 0.6692,
+        "mae": 0.4249,
+        "rmse": 0.5464,
+        "r2": 0.3569,
+        "spearman_rho": 0.5733,
+        "pi90_coverage": 0.9057,
+        "mae_reduction_pct": 11.6
+      },
+      "full_coverage": {
+        "mae": 0.4809,
+        "rmse": 0.6238,
+        "r2": 0.2829,
+        "spearman_rho": 0.5241,
+        "spearman_p": 0.0,
+        "pearson_r": 0.5467,
+        "pi90_coverage": 0.9003,
+        "pi90_mean_width": 2.1481,
+        "error_uncertainty_spearman": 0.2345,
+        "error_uncertainty_p": 2.360855946283028e-112
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.0385,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.4249,
+        "validated_r2": 0.3569,
+        "validated_spearman": 0.5733,
+        "validated_pi90_coverage": 0.9057,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_pseudomonas_aeruginosa__mic",
+      "model_id": "knn/potency/pseudomonas_aeruginosa/mic/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Pseudomonas aeruginosa::MIC",
+      "target": "Pseudomonas aeruginosa",
+      "metric": "MIC",
+      "learning_task": "regression",
+      "label": "Pseudomonas aeruginosa \u2014 MIC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 6277,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.4095,
+        "mae": 0.3701,
+        "rmse": 0.4897,
+        "spearman_rho": 0.6338,
+        "pi90_coverage": 0.9214
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 4439,
+        "coverage": 0.7072,
+        "mae": 0.3701,
+        "rmse": 0.4897,
+        "r2": 0.4095,
+        "spearman_rho": 0.6338,
+        "pi90_coverage": 0.9214,
+        "mae_reduction_pct": 12.1
+      },
+      "full_coverage": {
+        "mae": 0.4211,
+        "rmse": 0.5667,
+        "r2": 0.361,
+        "spearman_rho": 0.5843,
+        "spearman_p": 0.0,
+        "pearson_r": 0.6125,
+        "pi90_coverage": 0.9007,
+        "pi90_mean_width": 1.881,
+        "error_uncertainty_spearman": 0.2672,
+        "error_uncertainty_p": 4.149077343124144e-103
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.0344,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.3701,
+        "validated_r2": 0.4095,
+        "validated_spearman": 0.6338,
+        "validated_pi90_coverage": 0.9214,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_candida_albicans__mic",
+      "model_id": "knn/potency/candida_albicans/mic/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Candida albicans::MIC",
+      "target": "Candida albicans",
+      "metric": "MIC",
+      "learning_task": "regression",
+      "label": "Candida albicans \u2014 MIC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 2419,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.4099,
+        "mae": 0.3788,
+        "rmse": 0.5081,
+        "spearman_rho": 0.6175,
+        "pi90_coverage": 0.9329
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 1133,
+        "coverage": 0.4684,
+        "mae": 0.3788,
+        "rmse": 0.5081,
+        "r2": 0.4099,
+        "spearman_rho": 0.6175,
+        "pi90_coverage": 0.9329,
+        "mae_reduction_pct": 21.9
+      },
+      "full_coverage": {
+        "mae": 0.4851,
+        "rmse": 0.6557,
+        "r2": 0.2519,
+        "spearman_rho": 0.5065,
+        "spearman_p": 8.98024392547586e-158,
+        "pearson_r": 0.5342,
+        "pi90_coverage": 0.8991,
+        "pi90_mean_width": 2.4992,
+        "error_uncertainty_spearman": 0.3053,
+        "error_uncertainty_p": 2.2741613130097687e-53
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.6589,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.3788,
+        "validated_r2": 0.4099,
+        "validated_spearman": 0.6175,
+        "validated_pi90_coverage": 0.9329,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_bacillus_subtilis__mic",
+      "model_id": "knn/potency/bacillus_subtilis/mic/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Bacillus subtilis::MIC",
+      "target": "Bacillus subtilis",
+      "metric": "MIC",
+      "learning_task": "regression",
+      "label": "Bacillus subtilis \u2014 MIC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 2369,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.5476,
+        "mae": 0.3475,
+        "rmse": 0.4692,
+        "spearman_rho": 0.6979,
+        "pi90_coverage": 0.9411
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 1307,
+        "coverage": 0.5517,
+        "mae": 0.3475,
+        "rmse": 0.4692,
+        "r2": 0.5476,
+        "spearman_rho": 0.6979,
+        "pi90_coverage": 0.9411,
+        "mae_reduction_pct": 18.7
+      },
+      "full_coverage": {
+        "mae": 0.4272,
+        "rmse": 0.587,
+        "r2": 0.42,
+        "spearman_rho": 0.6218,
+        "spearman_p": 1.3908592443122345e-253,
+        "pearson_r": 0.6629,
+        "pi90_coverage": 0.8991,
+        "pi90_mean_width": 2.163,
+        "error_uncertainty_spearman": 0.2693,
+        "error_uncertainty_p": 1.2133203025732144e-40
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.4936,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.3475,
+        "validated_r2": 0.5476,
+        "validated_spearman": 0.6979,
+        "validated_pi90_coverage": 0.9411,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_klebsiella_pneumoniae__mic",
+      "model_id": "knn/potency/klebsiella_pneumoniae/mic/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Klebsiella pneumoniae::MIC",
+      "target": "Klebsiella pneumoniae",
+      "metric": "MIC",
+      "learning_task": "regression",
+      "label": "Klebsiella pneumoniae \u2014 MIC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 2191,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.576,
+        "mae": 0.337,
+        "rmse": 0.4733,
+        "spearman_rho": 0.7302,
+        "pi90_coverage": 0.9364
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 1164,
+        "coverage": 0.5313,
+        "mae": 0.337,
+        "rmse": 0.4733,
+        "r2": 0.576,
+        "spearman_rho": 0.7302,
+        "pi90_coverage": 0.9364,
+        "mae_reduction_pct": 15.5
+      },
+      "full_coverage": {
+        "mae": 0.3988,
+        "rmse": 0.5495,
+        "r2": 0.465,
+        "spearman_rho": 0.6559,
+        "spearman_p": 1.1049162403053172e-269,
+        "pearson_r": 0.6978,
+        "pi90_coverage": 0.901,
+        "pi90_mean_width": 1.8824,
+        "error_uncertainty_spearman": 0.3339,
+        "error_uncertainty_p": 3.2391465261243886e-58
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.3268,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.337,
+        "validated_r2": 0.576,
+        "validated_spearman": 0.7302,
+        "validated_pi90_coverage": 0.9364,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_staphylococcus_epidermidis__mic",
+      "model_id": "knn/potency/staphylococcus_epidermidis/mic/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Staphylococcus epidermidis::MIC",
+      "target": "Staphylococcus epidermidis",
+      "metric": "MIC",
+      "learning_task": "regression",
+      "label": "Staphylococcus epidermidis \u2014 MIC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 1758,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.4718,
+        "mae": 0.3412,
+        "rmse": 0.4573,
+        "spearman_rho": 0.6478,
+        "pi90_coverage": 0.9307
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 952,
+        "coverage": 0.5415,
+        "mae": 0.3412,
+        "rmse": 0.4573,
+        "r2": 0.4718,
+        "spearman_rho": 0.6478,
+        "pi90_coverage": 0.9307,
+        "mae_reduction_pct": 13.4
+      },
+      "full_coverage": {
+        "mae": 0.3939,
+        "rmse": 0.5306,
+        "r2": 0.4225,
+        "spearman_rho": 0.633,
+        "spearman_p": 1.973930777240232e-197,
+        "pearson_r": 0.6582,
+        "pi90_coverage": 0.9005,
+        "pi90_mean_width": 2.0788,
+        "error_uncertainty_spearman": 0.2415,
+        "error_uncertainty_p": 9.47019538874556e-25
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.4502,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.3412,
+        "validated_r2": 0.4718,
+        "validated_spearman": 0.6478,
+        "validated_pi90_coverage": 0.9307,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_acinetobacter_baumannii__mic",
+      "model_id": "knn/potency/acinetobacter_baumannii/mic/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Acinetobacter baumannii::MIC",
+      "target": "Acinetobacter baumannii",
+      "metric": "MIC",
+      "learning_task": "regression",
+      "label": "Acinetobacter baumannii \u2014 MIC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 1756,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.5852,
+        "mae": 0.35,
+        "rmse": 0.4571,
+        "spearman_rho": 0.7407,
+        "pi90_coverage": 0.9456
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 901,
+        "coverage": 0.5131,
+        "mae": 0.35,
+        "rmse": 0.4571,
+        "r2": 0.5852,
+        "spearman_rho": 0.7407,
+        "pi90_coverage": 0.9456,
+        "mae_reduction_pct": 16.6
+      },
+      "full_coverage": {
+        "mae": 0.4196,
+        "rmse": 0.5492,
+        "r2": 0.4588,
+        "spearman_rho": 0.6504,
+        "spearman_p": 9.699620853658323e-212,
+        "pearson_r": 0.6892,
+        "pi90_coverage": 0.9003,
+        "pi90_mean_width": 2.0221,
+        "error_uncertainty_spearman": 0.2928,
+        "error_uncertainty_p": 4.695449571201236e-36
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.3761,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.35,
+        "validated_r2": 0.5852,
+        "validated_spearman": 0.7407,
+        "validated_pi90_coverage": 0.9456,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_enterococcus_faecalis__mic",
+      "model_id": "knn/potency/enterococcus_faecalis/mic/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Enterococcus faecalis::MIC",
+      "target": "Enterococcus faecalis",
+      "metric": "MIC",
+      "learning_task": "regression",
+      "label": "Enterococcus faecalis \u2014 MIC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 1306,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.5213,
+        "mae": 0.3538,
+        "rmse": 0.4826,
+        "spearman_rho": 0.7184,
+        "pi90_coverage": 0.9447
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 597,
+        "coverage": 0.4571,
+        "mae": 0.3538,
+        "rmse": 0.4826,
+        "r2": 0.5213,
+        "spearman_rho": 0.7184,
+        "pi90_coverage": 0.9447,
+        "mae_reduction_pct": 14.3
+      },
+      "full_coverage": {
+        "mae": 0.413,
+        "rmse": 0.5567,
+        "r2": 0.3829,
+        "spearman_rho": 0.6348,
+        "spearman_p": 3.16153192824106e-148,
+        "pearson_r": 0.636,
+        "pi90_coverage": 0.9005,
+        "pi90_mean_width": 2.084,
+        "error_uncertainty_spearman": 0.3675,
+        "error_uncertainty_p": 4.887082167865601e-43
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.5419,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.3538,
+        "validated_r2": 0.5213,
+        "validated_spearman": 0.7184,
+        "validated_pi90_coverage": 0.9447,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_salmonella_enterica__mic",
+      "model_id": "knn/potency/salmonella_enterica/mic/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Salmonella enterica::MIC",
+      "target": "Salmonella enterica",
+      "metric": "MIC",
+      "learning_task": "regression",
+      "label": "Salmonella enterica \u2014 MIC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 1210,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.7082,
+        "mae": 0.3311,
+        "rmse": 0.4541,
+        "spearman_rho": 0.8038,
+        "pi90_coverage": 0.9502
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 542,
+        "coverage": 0.4479,
+        "mae": 0.3311,
+        "rmse": 0.4541,
+        "r2": 0.7082,
+        "spearman_rho": 0.8038,
+        "pi90_coverage": 0.9502,
+        "mae_reduction_pct": 22.1
+      },
+      "full_coverage": {
+        "mae": 0.4247,
+        "rmse": 0.5869,
+        "r2": 0.5197,
+        "spearman_rho": 0.6856,
+        "spearman_p": 8.765812957664459e-169,
+        "pearson_r": 0.7287,
+        "pi90_coverage": 0.9,
+        "pi90_mean_width": 2.0686,
+        "error_uncertainty_spearman": 0.3386,
+        "error_uncertainty_p": 7.645728753910188e-34
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.3851,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.3311,
+        "validated_r2": 0.7082,
+        "validated_spearman": 0.8038,
+        "validated_pi90_coverage": 0.9502,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_staphylococcus_aureus__mbc",
+      "model_id": "knn/potency/staphylococcus_aureus/mbc/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Staphylococcus aureus::MBC",
+      "target": "Staphylococcus aureus",
+      "metric": "MBC",
+      "learning_task": "regression",
+      "label": "Staphylococcus aureus \u2014 MBC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 932,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.3395,
+        "mae": 0.3821,
+        "rmse": 0.5175,
+        "spearman_rho": 0.6162,
+        "pi90_coverage": 0.9374
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 463,
+        "coverage": 0.4968,
+        "mae": 0.3821,
+        "rmse": 0.5175,
+        "r2": 0.3395,
+        "spearman_rho": 0.6162,
+        "pi90_coverage": 0.9374,
+        "mae_reduction_pct": 13.1
+      },
+      "full_coverage": {
+        "mae": 0.4399,
+        "rmse": 0.5856,
+        "r2": 0.3011,
+        "spearman_rho": 0.5694,
+        "spearman_p": 3.2558163344748756e-81,
+        "pearson_r": 0.5716,
+        "pi90_coverage": 0.8981,
+        "pi90_mean_width": 2.4796,
+        "error_uncertainty_spearman": 0.271,
+        "error_uncertainty_p": 3.8071125104398144e-17
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.8398,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.3821,
+        "validated_r2": 0.3395,
+        "validated_spearman": 0.6162,
+        "validated_pi90_coverage": 0.9374,
+        "disabled": false
+      }
+    },
+    {
+      "model_key": "knn_escherichia_coli__mbc",
+      "model_id": "knn/potency/escherichia_coli/mbc/regression/esm2_knn",
+      "knn_kind": "quantitative_potency",
+      "knn_endpoint": "Escherichia coli::MBC",
+      "target": "Escherichia coli",
+      "metric": "MBC",
+      "learning_task": "regression",
+      "label": "Escherichia coli \u2014 MBC potency [-log10(M)] (ESM-2 kNN)",
+      "n_samples": 851,
+      "n_positives": null,
+      "holdout": {
+        "r2": 0.3902,
+        "mae": 0.3518,
+        "rmse": 0.4604,
+        "spearman_rho": 0.5822,
+        "pi90_coverage": 0.9523
+      },
+      "holdout_ci95": {},
+      "high_trust_selective": {
+        "served": true,
+        "n_selected": 419,
+        "coverage": 0.4924,
+        "mae": 0.3518,
+        "rmse": 0.4604,
+        "r2": 0.3902,
+        "spearman_rho": 0.5822,
+        "pi90_coverage": 0.9523,
+        "mae_reduction_pct": 15.6
+      },
+      "full_coverage": {
+        "mae": 0.4166,
+        "rmse": 0.5659,
+        "r2": 0.3063,
+        "spearman_rho": 0.5566,
+        "spearman_p": 2.152013523559509e-70,
+        "pearson_r": 0.5726,
+        "pi90_coverage": 0.9013,
+        "pi90_mean_width": 2.0196,
+        "error_uncertainty_spearman": 0.2752,
+        "error_uncertainty_p": 2.957515914966466e-16
+      },
+      "gate": {
+        "min_mean_sim": 0.9,
+        "min_neff": 3.0,
+        "max_sigma": 0.65,
+        "conformal_q90": 2.5783,
+        "sigma_floor": 0.15,
+        "validated_mae": 0.3518,
+        "validated_r2": 0.3902,
+        "validated_spearman": 0.5822,
+        "validated_pi90_coverage": 0.9523,
+        "disabled": false
+      }
+    }
+  ]
+}
