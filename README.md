@@ -1,7 +1,7 @@
 # sample-amp-pred
 
 A small, offline command-line tool that predicts general antibacterial activity for peptide
-sequences using the classifier served by [sAMPle](https://sample-database.org), a knowledgebase
+sequences using the classifier served by [sAMPle](https://sample-database.com.br), a knowledgebase
 and machine-learning platform for bioactive peptides.
 
 The trained model is bundled in this repository as a plain artifact
@@ -157,7 +157,7 @@ The bundled model was exported from sAMPle's `data/sample_final_release/models/a
 general/any/classification/flaml.pkl` by stripping it to the three things this tool needs — the
 fitted `xgboost.XGBClassifier`, its 586 training column names, and its calibrated threshold — so
 loading it needs no dependency on the sAMPle codebase itself. See
-[sample-database.org](https://sample-database.org) for the full platform, dataset, and the other
+[sample-database.com.br](https://sample-database.com.br] for the full platform, dataset, and the other
 served/withdrawn models' own methodology.
 
 ## License
